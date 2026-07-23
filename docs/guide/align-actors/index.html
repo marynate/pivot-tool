@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets — all inside the Unreal Editor viewport.">
+        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets inside the Unreal Editor viewport.">
       
       
         <meta name="author" content="marynate">
@@ -477,6 +477,8 @@
       
         
       
+        
+      
     
     
     
@@ -696,10 +698,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#align-to-last-selected-actor" class="md-nav__link">
+  <a href="#align-to-the-last-selected-actor" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Align to last selected actor
+        Align to the last selected actor
       
     </span>
   </a>
@@ -722,28 +724,6 @@
     <span class="md-ellipsis">
       
         Mirror alignment
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#align-rotation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Align rotation
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#coordinate-space" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Coordinate space
       
     </span>
   </a>
@@ -810,6 +790,103 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/nanite-assembly-baking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nanite Assembly Baking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1143,10 +1220,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#align-to-last-selected-actor" class="md-nav__link">
+  <a href="#align-to-the-last-selected-actor" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Align to last selected actor
+        Align to the last selected actor
       
     </span>
   </a>
@@ -1169,28 +1246,6 @@
     <span class="md-ellipsis">
       
         Mirror alignment
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#align-rotation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Align rotation
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#coordinate-space" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Coordinate space
       
     </span>
   </a>
@@ -1262,15 +1317,15 @@
 
 
 
-<h1 id="align-actors">Align Actors<a class="headerlink" href="#align-actors" title="Permanent link">&para;</a></h1>
-<p>Snap multiple actors into alignment along one or more axes. Pivot Tool aligns actors using their pivot-adjusted bounding-box bounds, so the alignment respects any custom pivot position you have set.</p>
-<!-- SCREENSHOT: align-actors-panel-controls.png | PivotTool panel focused on the Align Actors section with axis buttons, min/max alignment buttons, mirror buttons, and coordinate space options visible -->
+<h1 id="align-actors">Align actors<a class="headerlink" href="#align-actors" title="Permanent link">&para;</a></h1>
+<p>Align multiple actors on one or more axes. Pivot Tool uses pivot-adjusted bounding-box bounds, so alignment respects any custom pivot position you have set.</p>
+<!-- SCREENSHOT: align-actors-panel-controls.png | Pivot Tool panel focused on the Align Actors section with axis buttons, min/max alignment buttons, mirror buttons, and the Align Options menu available -->
 
 <h2 id="before-you-begin">Before you begin<a class="headerlink" href="#before-you-begin" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Select <strong>at least two actors</strong> in the viewport. Alignment operates on the current selection.</li>
 </ul>
-<h2 id="align-to-last-selected-actor">Align to last selected actor<a class="headerlink" href="#align-to-last-selected-actor" title="Permanent link">&para;</a></h2>
+<h2 id="align-to-the-last-selected-actor">Align to the last selected actor<a class="headerlink" href="#align-to-the-last-selected-actor" title="Permanent link">&para;</a></h2>
 <p>Line up all selected actors to the <strong>last selected</strong> actor's position on a chosen axis.</p>
 <ol>
 <li>Select the actors you want to move.</li>
@@ -1278,37 +1333,23 @@
 <li>In the <strong>Align Actors</strong> area, click <strong>X</strong>, <strong>Y</strong>, or <strong>Z</strong> to align on that axis.</li>
 </ol>
 <p>Every selected actor (except the reference) moves to match the reference actor's position on the chosen axis. Positions on the other axes remain unchanged.</p>
-<p>To align on all three axes at once, click the <strong>All</strong> button. All selected actors move to the reference actor's exact world position.</p>
+<p>To align on all three axes at once, click <strong>All</strong>. All selected actors move to the reference actor's exact world position.</p>
 <h2 id="align-by-bounding-box-min-or-max">Align by bounding-box min or max<a class="headerlink" href="#align-by-bounding-box-min-or-max" title="Permanent link">&para;</a></h2>
-<p>Align actors using the minimum or maximum extent of their bounding boxes on a given axis.</p>
+<p>To switch from last-selected alignment to min/max alignment, open the <strong>Align Options</strong> menu and enable <strong>Min / Max Alignment</strong>.</p>
+<p>Then align actors by the minimum or maximum extent of their bounding boxes on a given axis.</p>
 <ul>
 <li>Click <strong>+X</strong>, <strong>+Y</strong>, or <strong>+Z</strong> to align the <strong>maximum</strong> extent on that axis.</li>
 <li>Click <strong>-X</strong>, <strong>-Y</strong>, or <strong>-Z</strong> to align the <strong>minimum</strong> extent on that axis.</li>
 </ul>
-<p>This is useful for flush-aligning walls, floors, or modular pieces where you want edges to meet rather than centers to overlap.</p>
+<p>Use this for flush-aligning walls, floors, or modular pieces where you want edges to meet instead of centers to overlap.</p>
 <h2 id="mirror-alignment">Mirror alignment<a class="headerlink" href="#mirror-alignment" title="Permanent link">&para;</a></h2>
-<p>When mirror buttons are visible, clicking the <strong>Mirror</strong> variant of an axis button flips the alignment direction. The selected actors mirror their positions relative to the reference actor on the chosen axis.</p>
-<h2 id="align-rotation">Align rotation<a class="headerlink" href="#align-rotation" title="Permanent link">&para;</a></h2>
-<p>Match the rotation of selected actors to the last selected actor on individual axes.</p>
-<ol>
-<li>Select actors and pick a reference (last selected).</li>
-<li>In the <strong>Align Actors</strong> area, use the rotation alignment buttons for <strong>Roll</strong> (X), <strong>Pitch</strong> (Y), or <strong>Yaw</strong> (Z).</li>
-</ol>
-<p>Each selected actor's rotation component on that axis updates to match the reference actor.</p>
-<h2 id="coordinate-space">Coordinate space<a class="headerlink" href="#coordinate-space" title="Permanent link">&para;</a></h2>
-<p>Pivot Tool respects the editor's current coordinate system setting:</p>
-<ul>
-<li><strong>Auto</strong> — uses the editor's default behavior.</li>
-<li><strong>Local</strong> — aligns relative to the reference actor's local axes.</li>
-<li><strong>World</strong> — aligns along world axes.</li>
-</ul>
-<p>Switch coordinate space from the options dropdown in the Align Actors area.</p>
+<p>When mirror buttons are visible, clicking a <strong>Mirror</strong> axis button flips the alignment direction. The selected actors mirror their positions relative to the reference actor on the chosen axis.</p>
 <div class="admonition tip">
 <p class="admonition-title">Align after setting the pivot</p>
-<p>Alignment uses each actor's pivot as its reference point. Change the pivot first with a <a href="../use-pivot-presets/">preset</a>, then align — this gives you edge-to-edge or corner-to-corner alignment without manual math.</p>
+<p>Alignment uses each actor's pivot-adjusted bounds. Change the pivot first with a <a href="../use-pivot-presets/">preset</a>, then align to get edge-to-edge or corner-to-corner placement without manual math.</p>
 </div>
 <hr />
-<p><strong>Next:</strong> <a href="../manage-mesh-sockets/">Manage Mesh Sockets</a> — turn pivot positions into reusable sockets for attachment and spawning.</p>
+<p><strong>Next:</strong> <a href="../manage-mesh-sockets/">Manage Mesh Sockets</a> to turn pivot positions into reusable sockets.</p>
 
 
 

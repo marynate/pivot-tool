@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets — all inside the Unreal Editor viewport.">
+        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets inside the Unreal Editor viewport.">
       
       
         <meta name="author" content="marynate">
@@ -475,6 +475,8 @@
       
         
       
+        
+      
     
     
     
@@ -699,6 +701,100 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/concepts/nanite-assembly-baking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nanite Assembly Baking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -916,19 +1012,19 @@
   <a href="#align-actors-area" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Align Actors Area
+        Align Actors area
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Align Actors Area">
+    <nav class="md-nav" aria-label="Align Actors area">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#alignment-buttons" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Alignment Buttons
+        Alignment buttons
       
     </span>
   </a>
@@ -939,7 +1035,7 @@
   <a href="#alignment-options" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Alignment Options
+        Alignment options
       
     </span>
   </a>
@@ -1108,19 +1204,19 @@
   <a href="#align-actors-area" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Align Actors Area
+        Align Actors area
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Align Actors Area">
+    <nav class="md-nav" aria-label="Align Actors area">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#alignment-buttons" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Alignment Buttons
+        Alignment buttons
       
     </span>
   </a>
@@ -1131,7 +1227,7 @@
   <a href="#alignment-options" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Alignment Options
+        Alignment options
       
     </span>
   </a>
@@ -1208,23 +1304,22 @@
 
 
 
-<h1 id="align-actors-panel">Align Actors Panel<a class="headerlink" href="#align-actors-panel" title="Permanent link">&para;</a></h1>
-<p>Look up the controls used to line up selected actors by position or rotation.</p>
-<!-- SCREENSHOT: ui-reference-align-actors-panel.png | PivotTool panel focused on the Align Actors section with All, axis, min/max, mirror, and coordinate space controls visible -->
+<h1 id="align-actors-panel">Align Actors panel<a class="headerlink" href="#align-actors-panel" title="Permanent link">&para;</a></h1>
+<p>Look up the controls used to line up selected actors by position.</p>
+<!-- SCREENSHOT: ui-reference-align-actors-panel.png | Pivot Tool panel focused on the Align Actors section with All, axis, min/max, mirror, and the Align Options menu available -->
 
-<h2 id="align-actors-area">Align Actors Area<a class="headerlink" href="#align-actors-area" title="Permanent link">&para;</a></h2>
+<h2 id="align-actors-area">Align Actors area<a class="headerlink" href="#align-actors-area" title="Permanent link">&para;</a></h2>
 <p>Buttons for aligning selected actors along one or more axes.</p>
-<h3 id="alignment-buttons">Alignment Buttons<a class="headerlink" href="#alignment-buttons" title="Permanent link">&para;</a></h3>
+<h3 id="alignment-buttons">Alignment buttons<a class="headerlink" href="#alignment-buttons" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>All</strong> — aligns all selected actors to the last selected actor's position on all axes. See <a href="../../guide/align-actors/">Align Actors</a>.</li>
 <li><strong>X / Y / Z</strong> — aligns to the last selected actor's position on the specified axis.</li>
 <li><strong>+X / -X / +Y / -Y / +Z / -Z</strong> — aligns by bounding-box maximum or minimum on the specified axis.</li>
 <li><strong>Mirror X / Mirror Y / Mirror Z</strong> — mirrors alignment relative to the reference actor on the given axis.</li>
-<li><strong>Roll / Pitch / Yaw alignment controls</strong> — match rotation to the last selected actor on the corresponding rotation axis.</li>
 </ul>
-<h3 id="alignment-options">Alignment Options<a class="headerlink" href="#alignment-options" title="Permanent link">&para;</a></h3>
+<h3 id="alignment-options">Alignment options<a class="headerlink" href="#alignment-options" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Coordinate Space</strong> — choose Auto, Local, or World coordinate space for alignment.</li>
+<li><strong>Min / Max Alignment</strong> — toggles between min/max bound alignment and last-selected-actor alignment.</li>
 </ul>
 
 

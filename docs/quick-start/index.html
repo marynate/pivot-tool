@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets — all inside the Unreal Editor viewport.">
+        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets inside the Unreal Editor viewport.">
       
       
         <meta name="author" content="marynate">
@@ -555,6 +555,8 @@
       
         
       
+        
+      
     
     
     
@@ -774,6 +776,100 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/concepts/nanite-assembly-baking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nanite Assembly Baking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1153,39 +1249,35 @@
 
 
 
-<h1 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h1>
-<p>Get Pivot Tool running and move your first pivot in under two minutes.</p>
-<div class="admonition info">
-<p class="admonition-title">Documentation update in progress</p>
-<p>This Quick Start reflects the current docs direction, but the site is still being updated. If you need older UE4-era workflow examples, use the <a href="../legacy-ue4-1-0-5/">Legacy UE4 1.0.5 Guide</a>.</p>
-</div>
+<h1 id="quick-start">Quick start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h1>
+<p>Enable Pivot Tool and move your first pivot in a couple of minutes.</p>
 <h2 id="1-enable-the-plugin">1. Enable the plugin<a class="headerlink" href="#1-enable-the-plugin" title="Permanent link">&para;</a></h2>
-<p>Open <strong>Edit &gt; Plugins</strong>, search for <strong>Pivot Tool</strong>, and confirm the checkbox is enabled. Restart the editor if prompted.</p>
+<p>To load Pivot Tool in the editor, open <strong>Edit &gt; Plugins</strong>, search for <strong>Pivot Tool</strong>, and enable the checkbox. Restart the editor if Unreal prompts you.</p>
 <!-- SCREENSHOT: quick-start-plugins-pivot-tool-enabled.png | Unreal Editor Plugins window filtered to Pivot Tool with the plugin enabled -->
 
 <h2 id="2-open-the-pivot-tool-panel">2. Open the Pivot Tool panel<a class="headerlink" href="#2-open-the-pivot-tool-panel" title="Permanent link">&para;</a></h2>
-<p>Open <strong>Tools &gt; Nate's Tools &gt; PivotTool</strong>. The Pivot Tool panel opens as a dockable editor panel that you can keep wide, narrow, horizontal, or vertical.</p>
-<!-- SCREENSHOT: quick-start-tools-menu-pivot-tool.png | Unreal Editor Tools menu expanded with Nate's Tools > PivotTool highlighted -->
+<p>To open the tool, choose <strong>Tools &gt; Nate's Tools &gt; Pivot Tool</strong>. The panel opens as a dockable editor tab, so you can keep it wide, narrow, horizontal, or vertical.</p>
+<!-- SCREENSHOT: quick-start-tools-menu-pivot-tool.png | Unreal Editor Tools menu expanded with Nate's Tools > Pivot Tool highlighted -->
 
-<!-- SCREENSHOT: quick-start-pivot-tool-panel-docked.png | PivotTool panel docked in a narrow editor sidebar to show that the layout still works when the panel is resized -->
+<!-- SCREENSHOT: quick-start-pivot-tool-panel-docked.png | Pivot Tool panel docked in a narrow editor sidebar to show that the layout still works when the panel is resized -->
 
 <h2 id="3-move-an-actors-pivot-with-a-preset">3. Move an actor's pivot with a preset<a class="headerlink" href="#3-move-an-actors-pivot-with-a-preset" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Select one or more actors in the viewport.</li>
-<li>In the <strong>Pivot Preset</strong> area at the top of the panel, hover over a preset button to see a live preview of where the pivot will move.</li>
-<li>Click the preset button to apply the new pivot position.</li>
+<li>In the <strong>Pivot Preset</strong> area, hover over a preset button to preview the target position in the viewport.</li>
+<li>Click the preset button to move the pivot.</li>
 </ol>
-<p>The actor's gizmo moves to the selected bounding-box point. The geometry stays in place — only the pivot origin changes.</p>
+<p>The actor's gizmo moves to the selected bounding-box point. The geometry stays in place, and only the pivot origin changes.</p>
 <div class="admonition tip">
 <p class="admonition-title">Preview before you commit</p>
-<p>Hover over any preset button to see a crosshair, sphere, or coordinate indicator at the target location in the viewport. Configure the preview shape and color in <strong>Editor Preferences &gt; Pivot Tool</strong>.</p>
+<p>To verify the target before you click, hover over a preset button and watch the preview indicator in the viewport. Change the preview shape and color in <strong>Edit &gt; Editor Preferences &gt; Content Editors &gt; Pivot Tool</strong>.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Designed for tight docked layouts</p>
-<p>PivotTool adapts as the panel shrinks. It wraps controls automatically, shortens or hides some button text in tighter widths, and still lets you work in docked sidebars without losing core actions.</p>
+<p>Pivot Tool adapts as the panel shrinks. It wraps controls automatically, shortens or hides some button text in tighter widths, and still lets you work in docked sidebars without losing core actions.</p>
 </div>
 <hr />
-<p><strong>Next:</strong> <a href="../guide/use-pivot-presets/">Use Pivot Presets</a> — learn about all 27 preset positions and the options that control how they are applied.</p>
+<p><strong>Next:</strong> <a href="../guide/use-pivot-presets/">Use Pivot Presets</a> for a breakdown of the preset groups and the options that change how they behave.</p>
 
 
 

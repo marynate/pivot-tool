@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets — all inside the Unreal Editor viewport.">
+        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets inside the Unreal Editor viewport.">
       
       
         <meta name="author" content="marynate">
@@ -477,6 +477,8 @@
       
         
       
+        
+      
     
     
     
@@ -821,6 +823,103 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/nanite-assembly-baking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nanite Assembly Baking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1284,50 +1383,52 @@
 
 
 
-<h1 id="manage-mesh-sockets">Manage Mesh Sockets<a class="headerlink" href="#manage-mesh-sockets" title="Permanent link">&para;</a></h1>
-<p>Create mesh sockets directly from pivot positions. Sockets are named attachment points stored in the static mesh asset that you can reference in Blueprints for weapon mounts, particle emitters, snap points, or any location-based logic.</p>
-<!-- SCREENSHOT: manage-mesh-sockets-panel-and-list.png | PivotTool panel focused on the Sockets section showing the toolbar, socket list, and per-socket action buttons -->
+<h1 id="manage-mesh-sockets">Manage mesh sockets<a class="headerlink" href="#manage-mesh-sockets" title="Permanent link">&para;</a></h1>
+<p>Create mesh sockets directly from pivot positions. Sockets give you named attachment points for snap points, spawning, or attachments.</p>
+<!-- SCREENSHOT: manage-mesh-sockets-panel-and-list.png | Pivot Tool panel focused on the Sockets section showing the toolbar, socket list, and per-socket action buttons -->
 
 <h2 id="create-a-socket-from-the-current-pivot">Create a socket from the current pivot<a class="headerlink" href="#create-a-socket-from-the-current-pivot" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Select an actor whose pivot is in the position where you want the socket.</li>
-<li>In the <strong>Sockets</strong> area of the Pivot Tool panel, click <strong>Create</strong>.</li>
+<li>In the <strong>Sockets</strong> area, click <strong>Socket</strong>.</li>
 </ol>
-<p>A new socket named <strong>Pivot</strong> (followed by a number if one already exists) is added to the mesh at the current pivot location. The socket appears in the list below.</p>
+<p>A new socket is created at the current pivot location and appears in the socket list below.</p>
 <h2 id="batch-create-sockets-from-a-preset-group">Batch-create sockets from a preset group<a class="headerlink" href="#batch-create-sockets-from-a-preset-group" title="Permanent link">&para;</a></h2>
-<p>To create sockets at every position in a preset group (Center, Corner, or Edge) at once:</p>
+<p>To create sockets at every position in a preset group:</p>
 <ol>
 <li>In the <strong>Pivot Preset</strong> area, right-click the preset group overlay.</li>
 <li>Select <strong>Create Sockets</strong> from the context menu.</li>
 </ol>
-<p>All positions in that group are added as individual sockets. This is a fast way to set up a full grid of attachment points — for example, corner sockets on a wall panel for modular snapping.</p>
+<p>Pivot Tool adds each position in that group as a separate socket.</p>
 <!-- SCREENSHOT: manage-mesh-sockets-preset-group-context-menu.png | Preset group context menu used to create sockets from an entire preset group -->
 
 <h2 id="rename-a-socket">Rename a socket<a class="headerlink" href="#rename-a-socket" title="Permanent link">&para;</a></h2>
-<p>Click the socket name in the list to enter edit mode. Type the new name and press <span class="keys"><kbd class="key-enter">Enter</kbd></span> to confirm, or press <span class="keys"><kbd class="key-escape">Esc</kbd></span> to cancel.</p>
-<p>Socket names must be unique within a mesh component. If you enter a name that already exists, the rename is rejected.</p>
+<p>Click the socket name in the list to rename it, then press <span class="keys"><kbd class="key-enter">Enter</kbd></span> to confirm or <span class="keys"><kbd class="key-escape">Esc</kbd></span> to cancel.</p>
+<p>Socket names must be unique within the target component. Save the asset if you want the rename to persist.</p>
 <h2 id="delete-a-socket">Delete a socket<a class="headerlink" href="#delete-a-socket" title="Permanent link">&para;</a></h2>
-<p>Select one or more sockets in the list and click the <strong>Delete</strong> button, or right-click and choose <strong>Delete</strong> from the context menu.</p>
-<p>Deleting a socket removes it from the mesh component. Any Blueprint references to that socket name will no longer resolve at runtime.</p>
+<p>Select one or more sockets, then right-click and choose <strong>Delete</strong> from the context menu.</p>
+<p>Deleting a socket removes it from the selected component's socket data. Any Blueprint references that use that name stop resolving.</p>
 <h2 id="move-a-socket-to-the-current-pivot">Move a socket to the current pivot<a class="headerlink" href="#move-a-socket-to-the-current-pivot" title="Permanent link">&para;</a></h2>
-<p>To reposition an existing socket to the current pivot location, select the socket in the list and click the <strong>Move to Pivot</strong> button. The socket's location updates to match the current pivot offset.</p>
+<p>To move a socket to the current pivot, select the socket, right-click it, and choose <strong>Move Socket to Pivot</strong>.</p>
 <h2 id="focus-a-socket-in-the-viewport">Focus a socket in the viewport<a class="headerlink" href="#focus-a-socket-in-the-viewport" title="Permanent link">&para;</a></h2>
-<p>Click the <strong>Focus</strong> button next to a socket to move the viewport camera to that socket's world position. This is helpful for verifying socket placement on large meshes.</p>
+<p>To inspect a socket in the level, click <strong>Focus</strong> next to that socket or choose <strong>Focus in viewport</strong> from the context menu.</p>
 <h2 id="display-options">Display options<a class="headerlink" href="#display-options" title="Permanent link">&para;</a></h2>
-<p>The Sockets area offers several display toggles:</p>
+<p>The <strong>Sockets</strong> toolbar and options menu include these display controls:</p>
 <ul>
-<li><strong>Show in Viewport</strong> — render socket indicators in the 3D viewport.</li>
-<li><strong>Draw Names</strong> — display socket names as labels in the viewport.</li>
-<li><strong>Self Scale</strong> — scale socket indicators based on viewport distance.</li>
-<li><strong>Show Actor Name / Component Name</strong> — include the actor or component name in the socket list for clarity when multiple actors are selected.</li>
-<li><strong>Socket Prefix</strong> — set a default prefix for newly created sockets (default: "Pivot").</li>
+<li><strong>Draw</strong> — toggle socket drawing in the viewport.</li>
+<li><strong>Draw Socket Name</strong> — draw socket names in the viewport.</li>
+<li><strong>Draw Socket Self Scale</strong> — draw sockets using their own scale instead of the component scale.</li>
+<li><strong>Show Actor Name</strong> — prepend the actor name in the socket list.</li>
+<li><strong>Show Component Name</strong> — prepend the component name in the socket list.</li>
+<li><strong>New Socket Prefix</strong> — set the default text used for new socket names.</li>
+<li><strong>Socket Draw Size</strong> — change the viewport size of the socket marker.</li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">Sockets and Bake</p>
-<p>Sockets are stored per <strong>mesh component</strong>, not per mesh asset. If you bake the mesh pivot, the socket positions remain relative to the mesh origin — which has moved. Re-check socket placement after baking.</p>
+<p>To verify socket placement after a bake, review the socket list and viewport markers. A pivot bake changes the mesh origin, so socket positions may need another pass.</p>
 </div>
 <hr />
-<p><strong>Next:</strong> <a href="../use-blueprint-functions/">Use Blueprint Functions</a> — automate pivot baking from editor utility scripts.</p>
+<p><strong>Next:</strong> <a href="../use-blueprint-functions/">Use Blueprint Functions</a> to automate pivot baking from editor utilities.</p>
 
 
 

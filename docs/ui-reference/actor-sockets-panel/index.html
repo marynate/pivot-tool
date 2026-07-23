@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets — all inside the Unreal Editor viewport.">
+        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets inside the Unreal Editor viewport.">
       
       
         <meta name="author" content="marynate">
@@ -475,6 +475,8 @@
       
         
       
+        
+      
     
     
     
@@ -694,6 +696,100 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/concepts/nanite-assembly-baking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nanite Assembly Baking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -972,12 +1068,12 @@
   <a href="#sockets-area" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sockets Area
+        Sockets area
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Sockets Area">
+    <nav class="md-nav" aria-label="Sockets area">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -995,7 +1091,18 @@
   <a href="#socket-list" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Socket List
+        Socket list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#context-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context menu
       
     </span>
   </a>
@@ -1006,7 +1113,7 @@
   <a href="#socket-options" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Socket Options
+        Socket options
       
     </span>
   </a>
@@ -1119,12 +1226,12 @@
   <a href="#sockets-area" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sockets Area
+        Sockets area
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Sockets Area">
+    <nav class="md-nav" aria-label="Sockets area">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1142,7 +1249,18 @@
   <a href="#socket-list" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Socket List
+        Socket list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#context-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context menu
       
     </span>
   </a>
@@ -1153,7 +1271,7 @@
   <a href="#socket-options" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Socket Options
+        Socket options
       
     </span>
   </a>
@@ -1230,34 +1348,41 @@
 
 
 
-<h1 id="actor-sockets-panel">Actor Sockets Panel<a class="headerlink" href="#actor-sockets-panel" title="Permanent link">&para;</a></h1>
+<h1 id="actor-sockets-panel">Actor Sockets panel<a class="headerlink" href="#actor-sockets-panel" title="Permanent link">&para;</a></h1>
 <p>Look up the controls used to create and manage mesh sockets from pivot positions.</p>
-<!-- SCREENSHOT: ui-reference-actor-sockets-panel.png | PivotTool panel focused on the Sockets section with the toolbar, socket list, and per-socket actions visible -->
+<!-- SCREENSHOT: ui-reference-actor-sockets-panel.png | Pivot Tool panel focused on the Sockets section with the toolbar, socket list, and per-socket actions visible -->
 
-<h2 id="sockets-area">Sockets Area<a class="headerlink" href="#sockets-area" title="Permanent link">&para;</a></h2>
-<p>Manage mesh sockets created from pivot positions.</p>
+<h2 id="sockets-area">Sockets area<a class="headerlink" href="#sockets-area" title="Permanent link">&para;</a></h2>
+<p>Use this area to manage mesh sockets created from pivot positions.</p>
 <h3 id="toolbar">Toolbar<a class="headerlink" href="#toolbar" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Create</strong> — adds a new socket at the current pivot position. See <a href="../../guide/manage-mesh-sockets/">Manage Mesh Sockets</a>.</li>
-<li><strong>Show in Viewport</strong> — toggles socket visualization in the 3D viewport.</li>
+<li><strong>Socket</strong> — adds a new socket at the current pivot position. See <a href="../../guide/manage-mesh-sockets/">Manage Mesh Sockets</a>.</li>
+<li><strong>Draw</strong> — toggles socket visualization in the viewport.</li>
 </ul>
-<h3 id="socket-list">Socket List<a class="headerlink" href="#socket-list" title="Permanent link">&para;</a></h3>
+<h3 id="socket-list">Socket list<a class="headerlink" href="#socket-list" title="Permanent link">&para;</a></h3>
 <p>Each row displays:</p>
 <ul>
 <li><strong>Socket name</strong> — click to rename, then press <span class="keys"><kbd class="key-enter">Enter</kbd></span> to confirm.</li>
-<li><strong>Set Pivot</strong> — moves the actor's pivot to this socket's position.</li>
-<li><strong>Move to Pivot</strong> — moves the socket to the actor's current pivot position.</li>
+<li><strong>Set Pivot</strong> — moves the actor pivot to this socket's position.</li>
 <li><strong>Focus</strong> — centers the viewport camera on the socket.</li>
-<li><strong>Delete</strong> — removes the socket from the mesh component.</li>
+<li><strong>Delete</strong> — available from the context menu for the selected socket or sockets.</li>
 </ul>
-<h3 id="socket-options">Socket Options<a class="headerlink" href="#socket-options" title="Permanent link">&para;</a></h3>
+<h3 id="context-menu">Context menu<a class="headerlink" href="#context-menu" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Draw Names</strong> — shows socket names as viewport labels.</li>
-<li><strong>Self Scale</strong> — scales socket indicators with viewport distance.</li>
+<li><strong>Set Socket As Pivot</strong> — moves the actor pivot to the selected socket position.</li>
+<li><strong>Move Socket to Pivot</strong> — moves the selected socket to the current pivot.</li>
+<li><strong>Rename</strong> — renames the selected socket.</li>
+<li><strong>Delete</strong> — deletes the selected socket or sockets.</li>
+<li><strong>Focus in viewport</strong> — centers the viewport camera on the selected socket.</li>
+</ul>
+<h3 id="socket-options">Socket options<a class="headerlink" href="#socket-options" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Draw Socket Name</strong> — shows socket names as viewport labels.</li>
+<li><strong>Draw Socket Self Scale</strong> — draws sockets using their own scale.</li>
 <li><strong>Show Actor Name</strong> — prepends the actor name in the socket list.</li>
 <li><strong>Show Component Name</strong> — prepends the component name in the socket list.</li>
-<li><strong>Socket Prefix</strong> — default name prefix for new sockets.</li>
-<li><strong>Draw Size</strong> — controls the size of socket indicators in the viewport.</li>
+<li><strong>New Socket Prefix</strong> — default text for new socket names.</li>
+<li><strong>Socket Draw Size</strong> — controls the size of socket indicators in the viewport.</li>
 </ul>
 
 

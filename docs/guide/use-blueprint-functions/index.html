@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets — all inside the Unreal Editor viewport.">
+        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets inside the Unreal Editor viewport.">
       
       
         <meta name="author" content="marynate">
@@ -16,7 +16,7 @@
         <link rel="prev" href="../manage-mesh-sockets/">
       
       
-        <link rel="next" href="../../ui-reference/">
+        <link rel="next" href="../concepts/nanite-assembly-baking/">
       
       
         
@@ -477,6 +477,8 @@
       
         
       
+        
+      
     
     
     
@@ -782,6 +784,103 @@
     </ul>
   
 </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/nanite-assembly-baking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nanite Assembly Baking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -1208,18 +1307,19 @@
 
 
 
-<h1 id="use-blueprint-functions">Use Blueprint Functions<a class="headerlink" href="#use-blueprint-functions" title="Permanent link">&para;</a></h1>
-<p>Automate pivot baking from editor utility Blueprints or Python scripts. Pivot Tool exposes two Blueprint-callable functions that let you batch-process meshes without opening the panel.</p>
+<h1 id="use-blueprint-functions">Use Blueprint functions<a class="headerlink" href="#use-blueprint-functions" title="Permanent link">&para;</a></h1>
+<p>Automate pivot baking from Editor Utility Blueprints or Python tools. Pivot Tool exposes two Blueprint-callable functions for batch mesh processing.</p>
 <h2 id="available-functions">Available functions<a class="headerlink" href="#available-functions" title="Permanent link">&para;</a></h2>
 <h3 id="bake-mesh-pivot">Bake Mesh Pivot<a class="headerlink" href="#bake-mesh-pivot" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>UPivotToolBlueprintLibrary::BakeMeshPivot(
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    UStaticMesh* StaticMesh,
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    EPivotPreset PivotPreset,
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    FRotator Rotation,
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    FVector Scale
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>)
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    FVector Scale,
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    bool bBakeSocketScale
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>)
 </span></code></pre></div>
-<p>Moves the mesh pivot to a bounding-box preset position and optionally bakes rotation and scale into the mesh vertices.</p>
+<p>Moves the mesh pivot to a bounding-box preset position and can also bake rotation and scale into the mesh vertices.</p>
 <table>
 <thead>
 <tr>
@@ -1239,7 +1339,7 @@
 <tr>
 <td><strong>PivotPreset</strong></td>
 <td><code>EPivotPreset</code></td>
-<td><code>CenterBottom</code></td>
+<td><code>BoundingBoxCenterBottom</code></td>
 <td>Target bounding-box position (see <a href="../use-pivot-presets/">presets</a>)</td>
 </tr>
 <tr>
@@ -1254,9 +1354,19 @@
 <td><code>(1, 1, 1)</code></td>
 <td>Scale to bake into the vertices</td>
 </tr>
+<tr>
+<td><strong>bBakeSocketScale</strong></td>
+<td><code>bool</code></td>
+<td><code>false</code></td>
+<td>Rescales socket positions to stay at the same relative location on the mesh after scale is baked. No effect when <code>Scale</code> is <code>(1, 1, 1)</code></td>
+</tr>
 </tbody>
 </table>
-<p><strong>Example — move pivot to bottom center:</strong></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>bBakeSocketScale</code> only has an effect when <code>Scale</code> differs from <code>(1, 1, 1)</code>.</p>
+</div>
+<p><strong>Example: move pivot to bottom center</strong></p>
 <p>In an Editor Utility Blueprint, call <strong>Bake Mesh Pivot</strong> with the mesh reference, <strong>CenterBottom</strong> preset, zero rotation, and unit scale. The mesh origin moves to the bottom center of its bounding box.</p>
 <h3 id="bake-mesh-pivot-relative">Bake Mesh Pivot Relative<a class="headerlink" href="#bake-mesh-pivot-relative" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>UPivotToolBlueprintLibrary::BakeMeshPivotRelative(
@@ -1266,10 +1376,11 @@
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    FVector Scale,
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    bool bBakeLocation,
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    bool bBakeRotation,
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    bool bBakeScale
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>)
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    bool bBakeScale,
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    bool bBakeSocketScale
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>)
 </span></code></pre></div>
-<p>Moves the mesh pivot by an arbitrary offset rather than a preset position. Toggle which components (location, rotation, scale) are baked.</p>
+<p>Moves the mesh pivot by an arbitrary offset instead of a preset position. Leave <code>PivotRotation</code> at zero and <code>Scale</code> at one when you only need a location-based pivot bake.</p>
 <table>
 <thead>
 <tr>
@@ -1308,34 +1419,44 @@
 <td><strong>bBakeLocation</strong></td>
 <td><code>bool</code></td>
 <td><code>true</code></td>
-<td>Bake the location offset into the mesh</td>
+<td>Boolean input exposed by the function signature</td>
 </tr>
 <tr>
 <td><strong>bBakeRotation</strong></td>
 <td><code>bool</code></td>
 <td><code>false</code></td>
-<td>Bake the rotation into the mesh</td>
+<td>Boolean input exposed by the function signature</td>
 </tr>
 <tr>
 <td><strong>bBakeScale</strong></td>
 <td><code>bool</code></td>
 <td><code>false</code></td>
-<td>Bake the scale into the mesh</td>
+<td>Boolean input exposed by the function signature</td>
+</tr>
+<tr>
+<td><strong>bBakeSocketScale</strong></td>
+<td><code>bool</code></td>
+<td><code>false</code></td>
+<td>Rescales socket positions to stay at the same relative location on the mesh after scale is baked. No effect when <code>bBakeScale</code> is <code>false</code> or <code>Scale</code> is <code>(1, 1, 1)</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Example — shift pivot 50 units down:</strong></p>
-<p>Call <strong>Bake Mesh Pivot Relative</strong> with <code>PivotLocation = (0, 0, -50)</code>, leaving rotation and scale at defaults with <code>bBakeLocation = true</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>bBakeSocketScale</code> only has an effect when <code>bBakeScale</code> is <code>true</code> and <code>Scale</code> differs from <code>(1, 1, 1)</code>.</p>
+</div>
+<p><strong>Example: shift pivot 50 units down</strong></p>
+<p>Call <strong>Bake Mesh Pivot Relative</strong> with <code>PivotLocation = (0, 0, -50)</code>. Leave rotation at zero and scale at one when you only want to move the pivot.</p>
 <div class="admonition warning">
 <p class="admonition-title">Asset-level changes</p>
 <p>Both functions modify the static mesh asset on disk. These changes cannot be undone with <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-z">Z</kbd></span>. Save your project before batch-processing.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Batch processing with Editor Utility Blueprints</p>
-<p>Create an Editor Utility Blueprint that iterates over selected assets in the Content Browser, calls one of these functions on each mesh, and saves the modified assets. This is the fastest way to standardize pivots across an entire asset library.</p>
+<p>To standardize pivots across a library, iterate over selected assets in an Editor Utility Blueprint, call one of these functions for each mesh, then save the modified assets.</p>
 </div>
 <hr />
-<p><strong>Next:</strong> Return to the <a href="../">Guides overview</a> to explore other features.</p>
+<p><strong>Next:</strong> Return to the <a href="../">Guides overview</a> to continue with the other Pivot Tool workflows.</p>
 
 
 
@@ -1390,13 +1511,13 @@
         
         
           
-          <a href="../../ui-reference/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../concepts/nanite-assembly-baking/" class="md-footer__link md-footer__link--next" aria-label="Next: Nanite Assembly Baking">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Nanite Assembly Baking
               </div>
             </div>
             <div class="md-footer__button md-icon">

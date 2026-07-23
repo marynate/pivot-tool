@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets — all inside the Unreal Editor viewport.">
+        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets inside the Unreal Editor viewport.">
       
       
         <meta name="author" content="marynate">
@@ -477,6 +477,8 @@
       
         
       
+        
+      
     
     
     
@@ -713,10 +715,21 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#bake-scale-into-sockets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bake Scale Into Sockets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#keep-actors-in-place" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Keep Actors In Place
+        Keep actors in place
       
     </span>
   </a>
@@ -827,6 +840,103 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/nanite-assembly-baking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nanite Assembly Baking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1205,10 +1315,21 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#bake-scale-into-sockets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bake Scale Into Sockets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#keep-actors-in-place" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Keep Actors In Place
+        Keep actors in place
       
     </span>
   </a>
@@ -1296,53 +1417,64 @@
 
 
 
-<h1 id="bake-a-mesh-pivot">Bake a Mesh Pivot<a class="headerlink" href="#bake-a-mesh-pivot" title="Permanent link">&para;</a></h1>
-<p>Write the current pivot offset permanently into the static mesh asset. After baking, every instance of that mesh — in every level — uses the updated origin. This is the standard way to fix a mesh whose pivot is in the wrong place.</p>
-<!-- SCREENSHOT: bake-mesh-pivot-bake-panel.png | PivotTool panel focused on the Bake Pivot section with Bake, Duplicate and Bake, Freeze options, and Bake by Actor controls visible -->
+<h1 id="bake-a-mesh-pivot">Bake a mesh pivot<a class="headerlink" href="#bake-a-mesh-pivot" title="Permanent link">&para;</a></h1>
+<p>Write the current pivot offset into the static mesh asset. After baking, every instance of that mesh in every level uses the updated origin. Use this when a mesh pivot is wrong and needs a permanent fix.</p>
+<!-- SCREENSHOT: bake-mesh-pivot-bake-panel.png | Pivot Tool panel focused on the Bake Pivot section with Bake, Duplicate and Bake, Freeze options, and Bake by Actor controls visible -->
 
 <div class="admonition warning">
 <p class="admonition-title">Baking modifies the source asset</p>
 <p>Baking edits the static mesh asset on disk. The operation cannot be undone with <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-z">Z</kbd></span>. Save your project before baking, or use <strong>Duplicate and Bake</strong> to create a copy first.</p>
 </div>
+<div class="admonition note">
+<p class="admonition-title">Nanite Assembly support (UE 5.7+)</p>
+<p>Pivot Tool can bake the pivot of Static Mesh Nanite Assemblies. Two transform combinations are blocked — the asset is not modified and a warning is shown:</p>
+<ul>
+<li><strong>Non-uniform scale with a rotated assembly node</strong> — use uniform scale, or remove the node rotation first.</li>
+<li><strong>Keep Actors In Place with instanced-component references</strong> — disable <strong>Keep in Place</strong>, use <strong>Duplicate and Bake</strong>, or remove the instanced references before baking.</li>
+</ul>
+<p>See <a href="../concepts/nanite-assembly-baking/">Nanite Assembly baking</a> for details.</p>
+</div>
 <h2 id="bake-the-pivot">Bake the pivot<a class="headerlink" href="#bake-the-pivot" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Select the static mesh actor whose pivot you have already adjusted (using a <a href="../use-pivot-presets/">preset</a> or <a href="../set-actor-pivot/">manual offset</a>).</li>
-<li>In the <strong>Bake Pivot</strong> area of the Pivot Tool panel, click <strong>Bake</strong>.</li>
+<li>In the <strong>Bake Pivot</strong> area, click <strong>Bake</strong>.</li>
 </ol>
 <p>The mesh asset is updated. A notification confirms how many meshes were baked. The actor's pivot offset resets to zero because the mesh origin now matches the position you set.</p>
 <p>When multiple actors are selected, each unique static mesh is baked once. If two actors reference the same mesh, that mesh is baked on the first actor and the second actor's offset is reset automatically.</p>
 <h2 id="duplicate-and-bake">Duplicate and bake<a class="headerlink" href="#duplicate-and-bake" title="Permanent link">&para;</a></h2>
-<p>To preserve the original mesh and create a new asset with the updated pivot, click <strong>Duplicate and Bake</strong>. A new static mesh asset is created alongside the original, and the selected actor switches to reference the duplicate.</p>
+<p>To preserve the original mesh, click <strong>Duplicate and Bake</strong>. Pivot Tool creates a new static mesh asset and switches the selected actor to that duplicate.</p>
 <p>Use this when other actors or levels still depend on the original mesh origin.</p>
 <h2 id="bake-options">Bake options<a class="headerlink" href="#bake-options" title="Permanent link">&para;</a></h2>
 <h3 id="freeze-rotation">Freeze Rotation<a class="headerlink" href="#freeze-rotation" title="Permanent link">&para;</a></h3>
-<p>Enable <strong>Freeze Rotation</strong> to bake the actor's current rotation into the mesh vertices while resetting the actor's rotation to zero. The mesh geometry stays in the same world orientation, but the actor's rotation reads (0, 0, 0) after the bake.</p>
-<p>This is useful when you have rotated an actor in the level and want the mesh's "forward" direction to match the current placement.</p>
+<p>Enable <strong>Freeze Rotation</strong> to bake the actor's current rotation into the mesh vertices and reset the actor's rotation to zero.</p>
+<p>Use this when you have rotated an actor in the level and want the mesh's "forward" direction to match the current placement.</p>
 <h3 id="freeze-scale">Freeze Scale<a class="headerlink" href="#freeze-scale" title="Permanent link">&para;</a></h3>
-<p>Enable <strong>Freeze Scale</strong> to bake the actor's current scale into the mesh vertices while resetting the actor's scale to (1, 1, 1). The mesh maintains its current world size, but the scale values normalize.</p>
-<h3 id="keep-actors-in-place">Keep Actors In Place<a class="headerlink" href="#keep-actors-in-place" title="Permanent link">&para;</a></h3>
-<p>When enabled, the bake operation keeps every actor in the level that references the same static mesh at its current world position. Without this option, other actors referencing the same mesh may shift because the mesh origin has changed.</p>
-<p>Enable this whenever multiple instances of the same mesh exist in your levels.</p>
+<p>Enable <strong>Freeze Scale</strong> to bake the actor's current scale into the mesh vertices and reset the actor's scale to <code>(1, 1, 1)</code>.</p>
+<h3 id="bake-scale-into-sockets">Bake Scale Into Sockets<a class="headerlink" href="#bake-scale-into-sockets" title="Permanent link">&para;</a></h3>
+<p>Enable <strong>Bake Scale Into Sockets</strong> to rescale socket positions along with the mesh when <strong>Freeze Scale</strong> is active. Sockets stay at the same relative location on the resized mesh.</p>
+<p>This option has no effect when <strong>Freeze Scale</strong> is off.</p>
+<h3 id="keep-actors-in-place">Keep actors in place<a class="headerlink" href="#keep-actors-in-place" title="Permanent link">&para;</a></h3>
+<p>Enable <strong>Keep in Place</strong> to keep other actors that reference the same static mesh at their current world position after the bake.</p>
+<p>Enable this when multiple instances of the same mesh exist in your levels.</p>
 <h2 id="bake-by-actor">Bake by actor<a class="headerlink" href="#bake-by-actor" title="Permanent link">&para;</a></h2>
-<p>Use <strong>Bake by Actor</strong> to realign a mesh's pivot to match another actor's transform. This requires at least two actors to be selected — the <strong>last selected</strong> actor provides the reference transform.</p>
+<p>Use <strong>Bake by Actor</strong> to match a mesh pivot to another actor's transform. The last selected actor becomes the reference.</p>
 <ol>
 <li>Select the static mesh actors you want to bake.</li>
 <li>Hold <span class="keys"><kbd class="key-control">Ctrl</kbd></span> and click the <strong>reference actor</strong> last (it becomes the last selected).</li>
 <li>Enable <strong>Bake by Actor</strong> in the Bake Pivot options.</li>
-<li>Choose what to match:<ul>
+<li>Choose what to match:</li>
 <li><strong>Match Location</strong> — moves the mesh pivot to the reference actor's world position.</li>
-<li><strong>Match Rotation</strong> — rotates the mesh vertices to align with the reference actor's rotation.</li>
-</ul>
-</li>
+<li><strong>Match Rotation</strong> — rotates the mesh to match the reference actor's rotation.</li>
 <li>Click <strong>Bake</strong>.</li>
 </ol>
-<p>The selected meshes are baked with their pivots matching the reference actor's transform.</p>
+<p>The selected meshes are baked so their pivots match the reference actor's transform.</p>
 <div class="admonition tip">
 <p class="admonition-title">Combine with Duplicate and Bake</p>
-<p>Enable Bake by Actor together with Duplicate and Bake to create new mesh variants whose origins sit at specific reference points — useful for modular building kits where pieces need a shared snapping origin.</p>
+<p>Use <strong>Bake by Actor</strong> with <strong>Duplicate and Bake</strong> when you want a new mesh variant with a different origin but need to keep the original asset unchanged.</p>
 </div>
 <hr />
-<p><strong>Next:</strong> <a href="../align-actors/">Align Actors</a> — line up actors along any axis using their bounding-box bounds.</p>
+<p><strong>Next:</strong> <a href="../align-actors/">Align Actors</a> to line up actors by reference actor or by bounding-box extents.</p>
+<p><strong>Related concept:</strong> <a href="../concepts/nanite-assembly-baking/">Nanite Assembly baking</a> — why certain transforms are blocked and what to do instead.</p>
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets — all inside the Unreal Editor viewport.">
+        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets inside the Unreal Editor viewport.">
       
       
         <meta name="author" content="marynate">
@@ -477,6 +477,8 @@
       
         
       
+        
+      
     
     
     
@@ -871,6 +873,103 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/nanite-assembly-baking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nanite Assembly Baking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1384,8 +1483,8 @@
 
 
 
-<h1 id="use-pivot-presets">Use Pivot Presets<a class="headerlink" href="#use-pivot-presets" title="Permanent link">&para;</a></h1>
-<p>Move an actor's pivot to any bounding-box position with a single click. Pivot Tool provides 27 preset points across centers, corners, and edge midpoints so you can place pivots precisely without typing coordinates.</p>
+<h1 id="use-pivot-presets">Use pivot presets<a class="headerlink" href="#use-pivot-presets" title="Permanent link">&para;</a></h1>
+<p>Move an actor's pivot to any bounding-box position with one click. Pivot Tool includes 27 preset points across centers, corners, and edge midpoints, so you can place pivots without typing coordinates.</p>
 <h2 id="preset-positions-at-a-glance">Preset positions at a glance<a class="headerlink" href="#preset-positions-at-a-glance" title="Permanent link">&para;</a></h2>
 <p>Presets are organized into four groups:</p>
 <table>
@@ -1424,34 +1523,32 @@
 <h2 id="apply-a-preset">Apply a preset<a class="headerlink" href="#apply-a-preset" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Select one or more actors in the viewport.</li>
-<li>In the Pivot Tool panel, locate the <strong>Pivot Preset</strong> area at the top.</li>
-<li>To see where the pivot will land before committing, hover over a preset button. A preview indicator appears in the viewport.</li>
+<li>In the <strong>Pivot Preset</strong> area, hover over a preset button to preview the target position in the viewport.</li>
 <li>Click the button to move the pivot to that bounding-box position.</li>
 </ol>
 <p>The actor's transform gizmo snaps to the new point. The mesh geometry stays in its current world position.</p>
 <div class="admonition tip">
 <p class="admonition-title">Auto Save mode</p>
-<p>Enable <strong>Auto Save</strong> in the preset options to write the preset pivot into the actor automatically after each click. When Auto Save is off, the pivot is applied as a temporary offset that you can further adjust before committing.</p>
+<p>To save each preset result immediately, enable <strong>Auto Save</strong>. When <strong>Auto Save</strong> is off, the preset gives you a temporary pivot that you can inspect, tweak, or discard before you click <strong>Set</strong>.</p>
 </div>
 <h2 id="preset-options">Preset options<a class="headerlink" href="#preset-options" title="Permanent link">&para;</a></h2>
-<p>Open the options dropdown (gear icon) in the Pivot Preset area to configure how presets behave.</p>
+<p>Open the options dropdown in the <strong>Pivot Preset</strong> area to control how presets behave.</p>
 <h3 id="group-mode">Group Mode<a class="headerlink" href="#group-mode" title="Permanent link">&para;</a></h3>
-<p>When enabled, presets calculate the bounding box of <strong>all selected actors combined</strong> rather than each actor individually. The resulting pivot sits on the combined bounding box.</p>
-<p>Use Group Mode to pivot-align a set of actors to a shared reference point — for example, placing the combined bottom-center pivot of a building assembly at ground level.</p>
+<p>Use <strong>Group Mode</strong> to calculate one bounding box across the full selection. The preset then lands on that combined box instead of on each actor separately.</p>
 <h3 id="last-selected-mode">Last Selected Mode<a class="headerlink" href="#last-selected-mode" title="Permanent link">&para;</a></h3>
-<p>Uses the <strong>last selected actor's</strong> bounding box as the reference. All other selected actors receive the same pivot offset relative to that actor. This is valuable when you want multiple actors to share the same pivot position determined by one reference actor.</p>
+<p>Use <strong>Last Selected Mode</strong> to treat the last selected actor as the reference. Pivot Tool applies the chosen preset to that actor, then aligns the other selected actors to the same pivot result.</p>
 <h3 id="vertex-mode">Vertex Mode<a class="headerlink" href="#vertex-mode" title="Permanent link">&para;</a></h3>
-<p>Snaps the pivot to the <strong>nearest vertex</strong> instead of the mathematical bounding-box point. The result is a pivot that sits directly on the mesh surface rather than at the geometric bounding-box corner or edge.</p>
+<p>Use <strong>Vertex Mode</strong> to snap to the nearest vertex instead of the mathematical bounding-box point.</p>
 <h3 id="children-mode">Children Mode<a class="headerlink" href="#children-mode" title="Permanent link">&para;</a></h3>
-<p>Includes <strong>child actors</strong> attached to the selected actor when calculating the bounding box. Without this option, only the root actor's own bounds are used.</p>
+<p>Use <strong>Children Mode</strong> to include attached child actors when Pivot Tool calculates bounds.</p>
 <h3 id="text-mode-vs-graphic-mode">Text Mode vs. Graphic Mode<a class="headerlink" href="#text-mode-vs-graphic-mode" title="Permanent link">&para;</a></h3>
-<p>Switch between a graphical button grid (showing the bounding-box shape) and a text-based button list. Both produce the same result. The graphic mode offers faster visual recognition; the text mode works better in narrow panel widths.</p>
+<p>Switch between the graphic preset layout and the text-button layout. Both modes produce the same pivot result.</p>
 <h3 id="single-preset-mode">Single Preset Mode<a class="headerlink" href="#single-preset-mode" title="Permanent link">&para;</a></h3>
-<p>Displays one preset group at a time instead of showing all four groups simultaneously. Use the mouse scroll wheel over the preset area to cycle through groups.</p>
+<p>Show one preset group at a time instead of all four groups. To change groups, move the mouse wheel over the preset area.</p>
 <!-- SCREENSHOT: use-pivot-presets-single-mode.png | Pivot Preset area in single preset mode, showing one preset group and the options menu -->
 
 <h2 id="responsive-preset-panel-behavior">Responsive preset panel behavior<a class="headerlink" href="#responsive-preset-panel-behavior" title="Permanent link">&para;</a></h2>
-<p>PivotTool keeps the preset area usable when docked into tight editor spaces:</p>
+<p>The preset area stays usable in narrow docked layouts:</p>
 <ul>
 <li>The preset controls wrap to fit the available width.</li>
 <li>Button labels simplify or disappear at smaller widths so the interactive controls remain reachable.</li>
@@ -1461,12 +1558,12 @@
 <li>In <strong>Single Preset Mode</strong>, use the mouse wheel to switch between preset groups.</li>
 </ul>
 <h2 id="create-sockets-from-a-preset-group">Create sockets from a preset group<a class="headerlink" href="#create-sockets-from-a-preset-group" title="Permanent link">&para;</a></h2>
-<p>Right-click a preset overlay to open the context menu and select <strong>Create Sockets</strong>. This creates mesh sockets at every position in that preset group (Center, Corner, or Edge) in one action.</p>
+<p>To create sockets from every position in a preset group, right-click the preset overlay and choose <strong>Create Sockets</strong>.</p>
 <!-- SCREENSHOT: use-pivot-presets-create-sockets-context-menu.png | Right-click context menu on a preset group overlay with the Create Sockets action visible -->
 
 <p>For more on sockets, see <a href="../manage-mesh-sockets/">Manage Mesh Sockets</a>.</p>
 <hr />
-<p><strong>Next:</strong> <a href="../set-actor-pivot/">Set the Actor Pivot</a> — learn how to type an exact offset, copy a pivot between actors, and snap to the nearest vertex.</p>
+<p><strong>Next:</strong> <a href="../set-actor-pivot/">Set the Actor Pivot</a> to enter an exact offset, copy a pivot between actors, or snap to the nearest vertex.</p>
 
 
 

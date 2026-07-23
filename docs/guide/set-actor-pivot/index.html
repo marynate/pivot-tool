@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets — all inside the Unreal Editor viewport.">
+        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets inside the Unreal Editor viewport.">
       
       
         <meta name="author" content="marynate">
@@ -477,6 +477,8 @@
       
         
       
+        
+      
     
     
     
@@ -816,6 +818,103 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/nanite-assembly-baking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nanite Assembly Baking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1274,51 +1373,51 @@
 
 
 
-<h1 id="set-the-actor-pivot">Set the Actor Pivot<a class="headerlink" href="#set-the-actor-pivot" title="Permanent link">&para;</a></h1>
-<p>Position an actor's pivot by entering exact XYZ values, setting it to the current gizmo location, or copying it from another actor. These controls give you precise, repeatable pivot placement beyond what presets provide.</p>
-<!-- SCREENSHOT: set-actor-pivot-offset-and-actor-pivot-controls.png | PivotTool panel focused on the Offset and Actor Pivot sections, including Apply, Set, Reset, Copy, Paste, and World Space controls -->
+<h1 id="set-the-actor-pivot">Set the actor pivot<a class="headerlink" href="#set-the-actor-pivot" title="Permanent link">&para;</a></h1>
+<p>Position an actor's pivot by entering exact XYZ values, setting it to the current gizmo location, or copying it from another actor. Use these controls when presets are not specific enough.</p>
+<!-- SCREENSHOT: set-actor-pivot-offset-and-actor-pivot-controls.png | Pivot Tool panel focused on the Offset and Actor Pivot sections, including Apply, Set, Reset, Copy, Paste, and World Space controls -->
 
 <h2 id="enter-a-numeric-pivot-offset">Enter a numeric pivot offset<a class="headerlink" href="#enter-a-numeric-pivot-offset" title="Permanent link">&para;</a></h2>
-<p>The <strong>Pivot Offset</strong> area displays three input fields for X, Y, and Z. Type the values you need, then click <strong>Apply</strong> to shift the pivot by that amount.</p>
+<p>Use the <strong>Pivot Offset</strong> fields when you need an exact offset instead of a preset.</p>
 <ol>
 <li>Select one or more actors in the viewport.</li>
 <li>Enter the desired offset values in the <strong>X</strong>, <strong>Y</strong>, and <strong>Z</strong> fields.</li>
-<li>Click <strong>Apply</strong> to move the pivot by the specified offset.</li>
+<li>To add that offset to the current pivot, click <strong>Apply</strong>.</li>
 </ol>
-<p>The offset is applied in <strong>local space</strong> by default. Switch the editor's coordinate system to <strong>World</strong> (using the viewport toggle) to apply the offset in world space instead.</p>
+<p>Pivot Tool uses the editor's current coordinate system. Switch the viewport transform mode to <strong>World</strong> when you want a world-space offset.</p>
 <p>When the offset is applied, a notification confirms the action. The input fields remain filled so you can apply the same offset to another selection.</p>
 <h2 id="set-the-pivot-to-the-gizmo-location">Set the pivot to the gizmo location<a class="headerlink" href="#set-the-pivot-to-the-gizmo-location" title="Permanent link">&para;</a></h2>
 <p>If you have moved the transform gizmo manually with <span class="keys"><kbd class="key-alt">Alt</kbd><span>+</span><kbd class="key-middle-button">Middle Button</kbd></span>, you can lock the pivot to that exact position.</p>
 <ol>
 <li>Move the gizmo to the desired position in the viewport by holding <span class="keys"><kbd class="key-alt">Alt</kbd></span> and dragging with the middle mouse button.</li>
-<li>Click <strong>Set</strong> in the <strong>Actor Pivot</strong> area.</li>
+<li>To save that location as the actor pivot, click <strong>Set</strong> in the <strong>Actor Pivot</strong> area.</li>
 </ol>
 <p>The actor's pivot offset updates to match the gizmo's current world position. The geometry does not move.</p>
 <h2 id="reset-the-pivot">Reset the pivot<a class="headerlink" href="#reset-the-pivot" title="Permanent link">&para;</a></h2>
-<p>To return the pivot to the actor's original origin, click <strong>Reset</strong> in the <strong>Actor Pivot</strong> area. The pivot offset returns to zero.</p>
+<p>To return to the original origin, click <strong>Reset</strong> in the <strong>Actor Pivot</strong> area. The pivot offset returns to zero.</p>
 <h2 id="copy-and-paste-pivots-between-actors">Copy and paste pivots between actors<a class="headerlink" href="#copy-and-paste-pivots-between-actors" title="Permanent link">&para;</a></h2>
-<p>Transfer a pivot position from one actor to another.</p>
+<p>Copy a pivot position from one actor to another.</p>
 <ol>
 <li>Select the <strong>source</strong> actor whose pivot you want to copy.</li>
-<li>Click <strong>Copy</strong> in the Actor Pivot area.</li>
+<li>To store that pivot offset, click <strong>Copy</strong> in the <strong>Actor Pivot</strong> area.</li>
 <li>Select the <strong>target</strong> actor or actors.</li>
-<li>Click <strong>Paste</strong>.</li>
+<li>To apply the stored offset, click <strong>Paste</strong>.</li>
 </ol>
 <p>The copied pivot offset is applied to every selected target actor.</p>
 <h3 id="local-vs-world-space-copy">Local vs. world space copy<a class="headerlink" href="#local-vs-world-space-copy" title="Permanent link">&para;</a></h3>
-<p>Toggle the <strong>World Space</strong> button next to Copy/Paste to control whether the pivot is copied in local or world space:</p>
+<p>Use the <strong>World Space</strong> button next to <strong>Copy</strong> and <strong>Paste</strong> to choose whether the pivot is copied in local or world space:</p>
 <ul>
-<li><strong>Local space</strong> (default) — copies the offset relative to the actor's own origin. Useful when copying between actors of the same mesh that are placed at different locations.</li>
-<li><strong>World space</strong> — copies the absolute world position of the pivot. Useful when you want multiple different actors to share the same world-space pivot point.</li>
+<li><strong>Local space</strong> (default) — copies the offset relative to the actor's own origin. Use this when copying between actors of the same mesh at different locations.</li>
+<li><strong>World space</strong> — copies the absolute world position of the pivot. Use this when different actors need the same world-space pivot point.</li>
 </ul>
 <h2 id="snap-the-pivot-to-the-nearest-vertex">Snap the pivot to the nearest vertex<a class="headerlink" href="#snap-the-pivot-to-the-nearest-vertex" title="Permanent link">&para;</a></h2>
-<p>Click <strong>Snap to Vert</strong> to move the pivot to the closest vertex on the selected actor's mesh. This places the pivot directly on the mesh surface — useful for snapping or attachment workflows where you need the pivot at a real geometry point.</p>
+<p>To place the pivot on the nearest mesh vertex, click <strong>Snap to Vert</strong>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Combine with presets for speed</p>
 <p>Use a preset to get close to the position you want, then use <strong>Snap to Vert</strong> to land on the nearest vertex. This two-step approach is faster than searching for the vertex manually.</p>
 </div>
 <hr />
-<p><strong>Next:</strong> <a href="../bake-mesh-pivot/">Bake a Mesh Pivot</a> — make the pivot change permanent by writing it into the static mesh asset.</p>
+<p><strong>Next:</strong> <a href="../bake-mesh-pivot/">Bake a Mesh Pivot</a> to write the pivot change into the static mesh asset.</p>
 
 
 

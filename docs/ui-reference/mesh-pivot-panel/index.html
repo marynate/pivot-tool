@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets — all inside the Unreal Editor viewport.">
+        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets inside the Unreal Editor viewport.">
       
       
         <meta name="author" content="marynate">
@@ -475,6 +475,8 @@
       
         
       
+        
+      
     
     
     
@@ -694,6 +696,100 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/concepts/nanite-assembly-baking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nanite Assembly Baking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -944,19 +1040,19 @@
   <a href="#mesh-pivot-area" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Mesh Pivot Area
+        Mesh Pivot area
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Mesh Pivot Area">
+    <nav class="md-nav" aria-label="Mesh Pivot area">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#bake-options" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bake Options
+        Bake options
       
     </span>
   </a>
@@ -967,7 +1063,18 @@
   <a href="#bake-by-actor" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bake by Actor
+        Bake by actor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nanite-assembly-meshes-ue-57" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nanite Assembly meshes (UE 5.7+)
       
     </span>
   </a>
@@ -1108,19 +1215,19 @@
   <a href="#mesh-pivot-area" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Mesh Pivot Area
+        Mesh Pivot area
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Mesh Pivot Area">
+    <nav class="md-nav" aria-label="Mesh Pivot area">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#bake-options" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bake Options
+        Bake options
       
     </span>
   </a>
@@ -1131,7 +1238,18 @@
   <a href="#bake-by-actor" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bake by Actor
+        Bake by actor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nanite-assembly-meshes-ue-57" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nanite Assembly meshes (UE 5.7+)
       
     </span>
   </a>
@@ -1208,28 +1326,37 @@
 
 
 
-<h1 id="mesh-pivot-panel">Mesh Pivot Panel<a class="headerlink" href="#mesh-pivot-panel" title="Permanent link">&para;</a></h1>
+<h1 id="mesh-pivot-panel">Mesh Pivot panel<a class="headerlink" href="#mesh-pivot-panel" title="Permanent link">&para;</a></h1>
 <p>Look up the controls used to bake pivot changes into a static mesh asset.</p>
-<!-- SCREENSHOT: ui-reference-mesh-pivot-panel.png | PivotTool panel focused on the Bake Pivot section with Bake, Duplicate and Bake, Freeze options, and Bake by Actor controls visible -->
+<!-- SCREENSHOT: ui-reference-mesh-pivot-panel.png | Pivot Tool panel focused on the Bake Pivot section with Bake, Duplicate and Bake, Freeze options, and Bake by Actor controls visible -->
 
-<h2 id="mesh-pivot-area">Mesh Pivot Area<a class="headerlink" href="#mesh-pivot-area" title="Permanent link">&para;</a></h2>
+<h2 id="mesh-pivot-area">Mesh Pivot area<a class="headerlink" href="#mesh-pivot-area" title="Permanent link">&para;</a></h2>
 <p>Controls for permanently writing pivot changes into the static mesh asset.</p>
 <ul>
 <li><strong>Bake</strong> — writes the pivot offset into the mesh. Cannot be undone with regular editor undo. See <a href="../../guide/bake-mesh-pivot/">Bake a Mesh Pivot</a>.</li>
 <li><strong>Duplicate and Bake</strong> — creates a copy of the mesh, then bakes the pivot into the copy. The original mesh is preserved.</li>
 </ul>
-<h3 id="bake-options">Bake Options<a class="headerlink" href="#bake-options" title="Permanent link">&para;</a></h3>
+<h3 id="bake-options">Bake options<a class="headerlink" href="#bake-options" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Freeze Rotation</strong> — bakes the actor's rotation into mesh vertices and resets the actor's rotation to zero.</li>
 <li><strong>Freeze Scale</strong> — bakes the actor's scale into mesh vertices and resets the actor's scale to <code>(1, 1, 1)</code>.</li>
+<li><strong>Bake Scale Into Sockets</strong> — rescales socket positions when <strong>Freeze Scale</strong> is active. Sockets stay at the same relative location on the resized mesh. Has no effect when <strong>Freeze Scale</strong> is off.</li>
 <li><strong>Keep in Place</strong> — keeps other actors referencing the same mesh at their current world positions after the bake.</li>
 </ul>
-<h3 id="bake-by-actor">Bake by Actor<a class="headerlink" href="#bake-by-actor" title="Permanent link">&para;</a></h3>
+<h3 id="bake-by-actor">Bake by actor<a class="headerlink" href="#bake-by-actor" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Bake by Actor toggle</strong> — enables baking relative to a reference actor, typically the last selected actor.</li>
+<li><strong>Bake by Actor toggle</strong> — enables baking relative to the last selected actor.</li>
 <li><strong>Match Location</strong> — bakes the pivot to match the reference actor's world position.</li>
 <li><strong>Match Rotation</strong> — bakes the pivot to match the reference actor's rotation.</li>
 </ul>
+<hr />
+<h3 id="nanite-assembly-meshes-ue-57">Nanite Assembly meshes (UE 5.7+)<a class="headerlink" href="#nanite-assembly-meshes-ue-57" title="Permanent link">&para;</a></h3>
+<p>Baking is supported for Static Mesh Nanite Assemblies. Two transform combinations are blocked — a warning appears and the asset is not modified:</p>
+<ul>
+<li><strong>Non-uniform scale with a rotated assembly node</strong></li>
+<li><strong>Keep Actors In Place with instanced-component references</strong></li>
+</ul>
+<p>See <a href="../../guide/concepts/nanite-assembly-baking/">Nanite Assembly baking</a> for details on both cases.</p>
 
 
 

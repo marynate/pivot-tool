@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets — all inside the Unreal Editor viewport.">
+        <meta name="description" content="Move actor pivots, bake mesh pivots, align actors, and manage sockets inside the Unreal Editor viewport.">
       
       
         <meta name="author" content="marynate">
@@ -512,10 +512,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#start-the-pivot-tool" class="md-nav__link">
+  <a href="#start-pivot-tool" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Start the Pivot Tool
+        Start Pivot Tool
       
     </span>
   </a>
@@ -749,6 +749,8 @@
       
         
       
+        
+      
     
     
     
@@ -968,6 +970,100 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/concepts/nanite-assembly-baking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nanite Assembly Baking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1312,10 +1408,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#start-the-pivot-tool" class="md-nav__link">
+  <a href="#start-pivot-tool" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Start the Pivot Tool
+        Start Pivot Tool
       
     </span>
   </a>
@@ -1541,16 +1637,16 @@
 
 
 
-<h1 id="legacy-ue4-105-guide">Legacy UE4 1.0.5 Guide<a class="headerlink" href="#legacy-ue4-105-guide" title="Permanent link">&para;</a></h1>
-<p>Use this page as a reference for Pivot Tool 1.0.5 on Unreal Engine 4. It captures the older workflow from the published 1.0.5 user guide so you can compare legacy behavior with the current work-in-progress docs.</p>
+<h1 id="legacy-ue4-105-guide">Legacy UE4 1.0.5 guide<a class="headerlink" href="#legacy-ue4-105-guide" title="Permanent link">&para;</a></h1>
+<p>Use this page as a reference for Pivot Tool 1.0.5 on Unreal Engine 4. It captures the older toolbar workflow and legacy panel layout.</p>
 <div class="admonition warning">
 <p class="admonition-title">Legacy reference</p>
-<p>This page documents Pivot Tool <strong>1.0.5</strong> for <strong>UE4-era workflows</strong>. The current docs on this site target the newer tool layout and continue to change. Use this page for core ideas and older UI flow, then cross-check with the current <a href="../quick-start/">Quick Start</a>, <a href="../guide/">Guides</a>, and <a href="../changelog/">Changelog</a>.</p>
+<p>This page documents Pivot Tool <strong>1.0.5</strong> for <strong>UE4-era workflows</strong>. Use it when you need the older toolbar flow or legacy screenshots, then cross-check with the current <a href="../quick-start/">Quick Start</a>, <a href="../guide/">Guides</a>, and <a href="../changelog/">Changelog</a>.</p>
 </div>
 <h2 id="what-still-maps-well-today">What still maps well today<a class="headerlink" href="#what-still-maps-well-today" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Pivot presets still center on bounding-box positions.</li>
-<li>Temporary pivot changes, saved pivot offsets, copy and paste workflows, and mesh baking still follow the same core mental model.</li>
+<li>Temporary pivot changes, saved pivot offsets, copy and paste workflows, and mesh baking still follow the same mental model.</li>
 <li>Previewing a target pivot before you commit still matters when you work with dense meshes or grouped actors.</li>
 </ul>
 <h2 id="what-may-differ-in-current-docs">What may differ in current docs<a class="headerlink" href="#what-may-differ-in-current-docs" title="Permanent link">&para;</a></h2>
@@ -1559,7 +1655,7 @@
 <li>Panel labels, button placement, and options layout changed as the UI evolved.</li>
 <li>Newer UE5-era features and layout improvements do not appear in the 1.0.5 guide.</li>
 </ul>
-<h2 id="start-the-pivot-tool">Start the Pivot Tool<a class="headerlink" href="#start-the-pivot-tool" title="Permanent link">&para;</a></h2>
+<h2 id="start-pivot-tool">Start Pivot Tool<a class="headerlink" href="#start-pivot-tool" title="Permanent link">&para;</a></h2>
 <p>In Pivot Tool 1.0.5, you open the tool from the main Level Editor toolbar in UE4.</p>
 <p><img alt="The UE4 Level Editor toolbar with the Pivot Tool button highlighted." src="../assets/images/screenshots/legacy-ue4-toolbar-pivot-tool-button.png" /></p>
 <p>When you click <strong>Pivot Tool</strong>, a separate window opens. You can dock that window in the editor or leave it floating while you work.</p>
@@ -1614,11 +1710,11 @@
 <p>The pivot moves to the center of the selected bounding-box edge.</p>
 <p><img alt="An actor pivot moved to the center of a bounding-box edge." src="../assets/images/screenshots/legacy-ue4-pivot-edge-center-result.png" /></p>
 <h2 id="use-preset-options">Use preset options<a class="headerlink" href="#use-preset-options" title="Permanent link">&para;</a></h2>
-<p>The legacy guide exposes additional behavior through the preset options panel.</p>
+<p>The legacy guide also covers the preset options panel.</p>
 <p><img alt="The legacy preset options drawer opened with its options expanded." src="../assets/images/screenshots/legacy-ue4-preset-options-expanded.png" /></p>
 <h3 id="auto-save">Auto Save<a class="headerlink" href="#auto-save" title="Permanent link">&para;</a></h3>
 <p><strong>Auto Save</strong> controls whether a preset writes the pivot change immediately or leaves it temporary.</p>
-<p>When <strong>Auto Save</strong> is on, each preset click saves the pivot offset right away. When <strong>Auto Save</strong> is off, the new pivot acts as a temporary working pivot until you save it explicitly.</p>
+<p>When <strong>Auto Save</strong> is on, each preset click saves the pivot offset right away. When <strong>Auto Save</strong> is off, the new pivot stays temporary until you save it explicitly.</p>
 <p><img alt="A static mesh actor before applying a temporary pivot in the legacy tool." src="../assets/images/screenshots/legacy-ue4-auto-save-off-before-temp-pivot.png" /></p>
 <p>To test a temporary pivot, turn <strong>Auto Save</strong> off and apply the preset you want.</p>
 <p><img alt="Auto Save turned off before applying a preset in the legacy tool." src="../assets/images/screenshots/legacy-ue4-auto-save-disabled.png" /></p>
@@ -1631,7 +1727,7 @@
 <img alt="Group Mode on, with the combined selection bounds used as the pivot target." src="../assets/images/screenshots/legacy-ue4-group-mode-on-combined-bounds.png" /></p>
 <h3 id="vertex-mode">Vertex Mode<a class="headerlink" href="#vertex-mode" title="Permanent link">&para;</a></h3>
 <p><strong>Vertex Mode</strong> changes whether the tool uses the bounding box or the nearest mesh vertex.</p>
-<p>When <strong>Vertex Mode</strong> is off, the pivot lands on the mathematical bounding-box position. When <strong>Vertex Mode</strong> is on, the pivot snaps to the closest mesh vertex so the pivot stays on the mesh surface.</p>
+<p>When <strong>Vertex Mode</strong> is off, the pivot lands on the mathematical bounding-box position. When <strong>Vertex Mode</strong> is on, the pivot snaps to the closest mesh vertex so it stays on the mesh surface.</p>
 <p><img alt="Vertex Mode off, with the pivot on the bounding box instead of the mesh surface." src="../assets/images/screenshots/legacy-ue4-vertex-mode-off-bounding-box.png" />
 <img alt="Vertex Mode on, with the pivot snapped to the closest mesh vertex." src="../assets/images/screenshots/legacy-ue4-vertex-mode-on-nearest-vertex.png" /></p>
 <h3 id="children-mode">Children Mode<a class="headerlink" href="#children-mode" title="Permanent link">&para;</a></h3>
@@ -1644,7 +1740,7 @@
 <p>Pivot Tool 1.0.5 lets you preview a preset target in <strong>Editor Preferences &gt; Content Editors &gt; Pivot Tool</strong>.</p>
 <p><img alt="UE4 Editor Preferences with the Pivot Tool preview settings visible." src="../assets/images/screenshots/legacy-ue4-editor-preferences-preview-settings.png" /></p>
 <p>When <strong>Display Pivot Preset Preview</strong> is enabled, hovering over a preset shows a wire sphere in the viewport at the target pivot position. The preview also shows three lines that represent the actor's local coordinate system after the click.</p>
-<p>The legacy guide notes that the preview reads best in <strong>Wireframe</strong> view. You can also adjust the preview size, thickness, and color in the editor preferences.</p>
+<p>The legacy guide notes that the preview is easiest to read in <strong>Wireframe</strong> view. You can also adjust the preview size, thickness, and color in the editor preferences.</p>
 <p><img alt="A pivot preset preview wire sphere and coordinate lines shown in the viewport." src="../assets/images/screenshots/legacy-ue4-preset-preview-wire-sphere.png" />
 <img alt="The legacy preview customization settings for size, thickness, and color." src="../assets/images/screenshots/legacy-ue4-preview-settings-size-thickness-color.png" /></p>
 <h2 id="set-or-reset-the-pivot">Set or reset the pivot<a class="headerlink" href="#set-or-reset-the-pivot" title="Permanent link">&para;</a></h2>
@@ -1670,7 +1766,7 @@
 <p><img alt="The legacy Set and Reset buttons in the tool panel." src="../assets/images/screenshots/legacy-ue4-set-reset-buttons.png" /></p>
 <p>In Unreal, you can move a pivot temporarily with <code>Alt + Middle Mouse Drag</code> on the transform widget.</p>
 <p><img alt="A temporary pivot adjustment using Alt plus middle mouse drag on the transform widget." src="../assets/images/screenshots/legacy-ue4-temporary-pivot-alt-middle-mouse-drag.png" /></p>
-<p>To keep that change, Unreal exposes <strong>Pivot &gt; Set as Pivot Offset</strong> on the actor context menu. The legacy guide positions the Pivot Tool <strong>Set</strong> button as a faster shortcut to that same save action, and the <strong>Reset</strong> button as a shortcut to resetting the pivot offset.</p>
+<p>To keep that change, Unreal exposes <strong>Pivot &gt; Set as Pivot Offset</strong> on the actor context menu. The legacy guide presents the Pivot Tool <strong>Set</strong> button as a faster shortcut to that same save action, and the <strong>Reset</strong> button as a shortcut to clearing the pivot offset.</p>
 <p><img alt="An actor context menu showing Pivot and Set as Pivot Offset." src="../assets/images/screenshots/legacy-ue4-context-menu-set-as-pivot-offset.png" /></p>
 <h2 id="copy-and-paste-a-pivot">Copy and paste a pivot<a class="headerlink" href="#copy-and-paste-a-pivot" title="Permanent link">&para;</a></h2>
 <p>Pivot Tool 1.0.5 lets you copy one actor's pivot offset and paste it to other selected actors.</p>
@@ -1688,7 +1784,7 @@
 <h2 id="bake-a-mesh-pivot">Bake a mesh pivot<a class="headerlink" href="#bake-a-mesh-pivot" title="Permanent link">&para;</a></h2>
 <p>Pivot Tool 1.0.5 can bake an actor pivot directly into a static mesh asset inside Unreal Editor.</p>
 <p><img alt="The legacy Bake Mesh Pivot section in the tool panel." src="../assets/images/screenshots/legacy-ue4-bake-mesh-pivot-panel.png" /></p>
-<p>This workflow avoids exporting the mesh to a DCC tool for a simple pivot correction.</p>
+<p>This avoids exporting the mesh to a DCC tool for a simple pivot correction.</p>
 <p>The legacy guide demonstrates a statue mesh whose default pivot sits in the center of the mesh. That placement causes part of the mesh to drop below the floor when you drag it into the level.</p>
 <p><img alt="A static mesh with a center pivot intersecting the floor." src="../assets/images/screenshots/legacy-ue4-mesh-center-pivot-intersecting-floor.png" /></p>
 <p>To correct the mesh:</p>
